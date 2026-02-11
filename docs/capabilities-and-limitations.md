@@ -45,7 +45,7 @@ In short, Malcolm provides an easily deployable traffic analysis tool suite for 
     - Limitation: Anomaly detection and machine learning algorithms rely on enough data (for network data, this generally means at least several weeks' worth or more) to be able to build a baseline of what is normal before they can accurately flag anomalies, and each network is different. Anomaly detection and ML are typically not useful for limited deployments without the available traffic to build that baseline.
     - Limitation: While Malcolm provides some powerful tools in the anomaly detection and ML realm, as of yet they have not been built out to provide the value that they will probably one day realize.
 * Threat ingestion
-    - Malcolm can ingest threat indicators in the form of static MISP- or STIX-formatted files. It can also subscribe to and periodically update threat indicators from [MISP](zeek-intel.md#ZeekIntelMISP), [TAXII](zeek-intel.md#ZeekIntelSTIX), and [Mandiant](zeek-intel.md#ZeekIntelMandiant) feeds. These indicators are converted into a format that is read by Zeek, and matches in network traffic are [surfaced through the Zeek intelligence framework](zeek-intel.md#ZeekIntel) for logging.
+    - Malcolm can ingest threat indicators in the form of static MISP- or STIX-formatted files. It can also subscribe to and periodically update threat indicators from [MISP](zeek-intel.md#ZeekIntelMISP), [TAXII](zeek-intel.md#ZeekIntelSTIX), [Google](zeek-intel.md#ZeekIntelGoogle), and [Mandiant](zeek-intel.md#ZeekIntelMandiant) feeds. These indicators are converted into a format that is read by Zeek, and matches in network traffic are [surfaced through the Zeek intelligence framework](zeek-intel.md#ZeekIntel) for logging.
     - Limitation: Some formats for threat indicators allow for complex definitions and logic. For STIX/TAXII, only indicators of cyber-observable objects matched with the equals (=) comparison operator against a single value can be expressed as Zeek intelligence items. Similarly, only a subset of MISP attribute types can be expressed with the Zeek intelligence indicator types. While this is generally sufficient to cover most indicators interest, more complex indicators are silently ignored.
 * Network Modeling
     - Malcolm provides an instance of [NetBox](https://netboxlabs.com/oss/netbox/), an open-source "solution for modeling and documenting modern networks" which is used to model instrumented networks and enrich passively-observed network traffic from that model, a technique Malcolm calls ["Asset Interaction Analysis"](asset-interaction-analysis.md#AssetInteractionAnalysis). Users can pivot between the network visualization tools (the Asset Interaction Analysis and Zeek Known Summary dashboards in OpenSearch Dashboards, and the Arkime Sessions interface) and the NetBox UI to investigate and examine network assets.
@@ -75,9 +75,9 @@ In short, Malcolm provides an easily deployable traffic analysis tool suite for 
     - For the most part, Malcolm can run with a "set it and forget it" mindset should keep itself running without much hands-on maintenance.
     - Automatic updates of threat intelligence feeds and rules for file scanning engines can be scheduled to run automatically in the background.
     - Automatic [alerting](alerting.md#Alerting) and [reporting](reporting.md#Reporting) capabilities are available.
-    - Limitation: Malcolm does not yet have a well-defined plan for [automated upgrades](malcolm-upgrade.md#UpgradePlan): it's a pretty manual process, especially for the [Hedgehog Linux sensors](hedgehog-upgrade.md#HedgehogUpgradePlan).
+    - Limitation: Malcolm does not yet have a well-defined plan for [automated upgrades](malcolm-upgrade.md#UpgradePlan): it's a pretty manual process.
 * Cloud deployment capabilities
-    - Malcolm can be cloud-deployed with [Kubernetes](kubernetes.md#Kubernetes) either on-prem, on [Amazon AWS with Elastic Kubernetes Service](aws.md#KubernetesEKS), or ostensibly on any other Kubernetes-based platform.
+    - Malcolm can be cloud-deployed with [Kubernetes](kubernetes.md#Kubernetes) either on-prem, on [Amazon AWS with Elastic Kubernetes Service](aws.md#AWSEKSAuto), or ostensibly on any other Kubernetes-based platform.
     - As Hedgehog Linux is a dedicated OS for traffic capture, it is not used directly capture in cloud deployments. Instead, for cloud deployments, traffic can be collected in a few ways:
         + Capture in physical network environments can be done normally with Hedgehog Linux and forwarded to a Malcolm instance in the cloud.
         + Malcolm can run in "standalone" mode to do capture of a virtual or physical [interface available](live-analysis.md#LocalPCAP) to nodes the Kubernetes cluster, or run in the capture-only [Hedgehog run profile](live-analysis.md#Profiles).
@@ -114,7 +114,7 @@ In short, Malcolm provides an easily deployable traffic analysis tool suite for 
             * [Issue and feature tracking](https://github.com/cisagov/malcolm/issues?q=is%3Aissue+is%3Aopen+-label%3Atraining)
             * [Project roadmap tracking](https://github.com/orgs/cisagov/projects/98)
         + Beyond engagement via the forums listed here, no expectation of any particular level of support should be assumed.
-* User experience/UI/intuitive
+* User experience and interface
     - Malcolm's user-friendly analyst-facing interfaces are accessible via an easy-to-nagivate [landing page](images/screenshots/malcolm_landing_page.png).
     - Malcolm's [documentation](README.md) is robust and usable.
     - A series of [YouTube videos](https://www.youtube.com/@malcolmnetworktrafficanalysis/playlists) are being developed for a [variety of topics](https://github.com/idaholab/Malcolm/wiki/Malcolm-Learning-Tree).

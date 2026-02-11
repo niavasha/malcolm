@@ -196,6 +196,8 @@ if [[ -f "${NGINX_CONF}" ]]; then
     fi
   done < "${NGINX_CONF}"
 fi
+# generate upload_max_body_size_incl since we can't use variables in client_max_body_size either
+echo "client_max_body_size ${PCAP_UPLOAD_MAX_FILE_GB:-50}G;" > /etc/nginx/nginx_upload_max_body_size_incl.conf
 
 # set logging level for error.log
 echo "error_log /var/log/nginx/error.log ${NGINX_ERROR_LOG_LEVEL:-error};" > "${NGINX_LOGGING_CONF}"
@@ -501,8 +503,8 @@ fi
 [[ -z "${DNS_SERVER:-}" ]] && DNS_SERVER="127.0.0.11"
 export DNS_SERVER
 echo -n "resolver ${DNS_SERVER}" > "${NGINX_RESOLVER_CONF}"
-[[ "${NGINX_RESOLVER_IPV4_OFF:-false}" == "true" ]] && echo -n " ipv4=off" >> "${NGINX_RESOLVER_CONF}"
-[[ "${NGINX_RESOLVER_IPV6_OFF:-false}" == "true" ]] && echo -n " ipv6=off" >> "${NGINX_RESOLVER_CONF}"
+[[ "${NGINX_RESOLVER_IPV4:-true}" == "false" ]] && echo -n " ipv4=off" >> "${NGINX_RESOLVER_CONF}"
+[[ "${NGINX_RESOLVER_IPV6:-true}" == "false" ]] && echo -n " ipv6=off" >> "${NGINX_RESOLVER_CONF}"
 echo ";" >> "${NGINX_RESOLVER_CONF}"
 
 set -e
@@ -566,7 +568,7 @@ if [[ -f "${NGINX_LANDING_INDEX_HTML}" ]]; then
   done
 fi
 
-if [[ "${ARKIME_EXPOSE_WISE_GUI}"  == "true" ]]; then
+if [[ "${ARKIME_EXPOSE_WISE_GUI:-true}"  == "true" ]]; then
   ln -sf "$NGINX_ARKIME_WISE_CONF" "$NGINX_ARKIME_WISE_LINK"
 else
   ln -sf "$NGINX_BLANK_CONF" "$NGINX_ARKIME_WISE_LINK"

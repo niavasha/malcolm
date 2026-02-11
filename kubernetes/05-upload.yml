@@ -38,7 +38,7 @@ spec:
     spec:
       containers:
       - name: upload-container
-        image: ghcr.io/idaholab/malcolm/file-upload:25.08.1
+        image: ghcr.io/idaholab/malcolm/file-upload:26.01.0
         imagePullPolicy: Always
         stdin: false
         tty: true
@@ -54,11 +54,10 @@ spec:
               name: process-env
           - configMapRef:
               name: ssl-env
+          - configMapRef:
+              name: upload-common-env
           - secretRef:
               name: auth-env
-        env:
-          - name: VIRTUAL_HOST
-            value: "upload.malcolm.local"
         livenessProbe:
           exec:
             command:
@@ -76,7 +75,7 @@ spec:
             subPath: "upload"
       initContainers:
       - name: upload-dirinit-container
-        image: ghcr.io/idaholab/malcolm/dirinit:25.08.1
+        image: ghcr.io/idaholab/malcolm/dirinit:26.01.0
         imagePullPolicy: Always
         stdin: false
         tty: true

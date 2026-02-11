@@ -10,7 +10,7 @@ const WISESource = require('./wiseSource.js');
 // Data may be populated with Malcolm's Logstash filters:
 //   (https://github.com/idaholab/Malcolm/tree/main/logstash/pipelines)
 //
-// Copyright (c) 2025 Battelle Energy Alliance, LLC.  All rights reserved.
+// Copyright (c) 2026 Battelle Energy Alliance, LLC.  All rights reserved.
 // see https://raw.githubusercontent.com/idaholab/Malcolm/main/LICENSE.txt
 //////////////////////////////////////////////////////////////////////////////////
 
@@ -38,13 +38,13 @@ class MalcolmSource extends WISESource {
       "destination.device.cluster",
       "destination.device.device_type",
       "destination.device.discovered",
-      "destination.device.uninventoried",
       "destination.device.id",
       "destination.device.manufacturer",
       "destination.device.name",
       "destination.device.role",
       "destination.device.service",
       "destination.device.site",
+      "destination.device.uninventoried",
       "destination.domain",
       "destination.geo.city_name",
       "destination.geo.country_iso_code",
@@ -100,10 +100,13 @@ class MalcolmSource extends WISESource {
       "file.created",
       "file.ctime",
       "file.directory",
+      "file.entropy",
       "file.extension",
       "file.hash.md5",
       "file.hash.sha1",
       "file.hash.sha256",
+      "file.hash.ssdeep",
+      "file.hash.tlsh",
       "file.mime_type",
       "file.mtime",
       "file.name",
@@ -146,7 +149,6 @@ class MalcolmSource extends WISESource {
       "related.device_name",
       "related.device_type",
       "related.discovered",
-      "related.uninventoried",
       "related.hash",
       "related.hosts",
       "related.ip",
@@ -157,6 +159,7 @@ class MalcolmSource extends WISESource {
       "related.role",
       "related.service",
       "related.site",
+      "related.uninventoried",
       "related.user",
       "rootId",
       "rule.author",
@@ -173,13 +176,13 @@ class MalcolmSource extends WISESource {
       "source.device.cluster",
       "source.device.device_type",
       "source.device.discovered",
-      "source.device.uninventoried",
       "source.device.id",
       "source.device.manufacturer",
       "source.device.name",
       "source.device.role",
       "source.device.service",
       "source.device.site",
+      "source.device.uninventoried",
       "source.geo.city_name",
       "source.geo.country_iso_code",
       "source.geo.country_name",
@@ -224,6 +227,7 @@ class MalcolmSource extends WISESource {
       "suricata.dhcp.dns_servers",
       "suricata.dhcp.hostname",
       "suricata.dhcp.id",
+      "suricata.dhcp.ja4d",
       "suricata.dhcp.lease_time",
       "suricata.dhcp.next_server_ip",
       "suricata.dhcp.params",
@@ -234,6 +238,7 @@ class MalcolmSource extends WISESource {
       "suricata.dhcp.routers",
       "suricata.dhcp.subnet_mask",
       "suricata.dhcp.type",
+      "suricata.dhcp.vendor_class_id",
       "suricata.dnp3.application.complete",
       "suricata.dnp3.application.control.con",
       "suricata.dnp3.application.control.fin",
@@ -710,6 +715,11 @@ class MalcolmSource extends WISESource {
       "suricata.tx_id",
       "tags",
       "threat.framework",
+      "threat.indicator.description",
+      "threat.indicator.name",
+      "threat.indicator.provider",
+      "threat.indicator.reference",
+      "threat.indicator.type",
       "threat.tactic.id",
       "threat.tactic.name",
       "threat.tactic.reference",
@@ -809,67 +819,67 @@ class MalcolmSource extends WISESource {
       "zeek.bsap_serial_rdb_ext.nsb",
       "zeek.bsap_serial_rdb_ext.seq",
       "zeek.bsap_serial_rdb_ext.sfun",
+      "zeek.c1222.ap_invocation_id",
+      "zeek.c1222.ap_title",
+      "zeek.c1222.aso_context",
+      "zeek.c1222.called_ap_invocation_id",
+      "zeek.c1222.called_ap_title",
+      "zeek.c1222.calling_ae_qualifier",
+      "zeek.c1222.calling_ap_invocation_id",
+      "zeek.c1222.calling_ap_title",
+      "zeek.c1222.calling_auth_value",
+      "zeek.c1222.elements",
+      "zeek.c1222.epsem_service",
+      "zeek.c1222.is_encrypted_epsem",
+      "zeek.c1222.mechanism_name",
+      "zeek.c1222.req_resp",
       "zeek.c1222_authentication_value.authentication_mechanism",
-      "zeek.c1222_authentication_value.indirect_reference",
-      "zeek.c1222_authentication_value.octet_aligned",
-      "zeek.c1222_authentication_value.c1222_key_id",
-      "zeek.c1222_authentication_value.c1222_iv",
       "zeek.c1222_authentication_value.c1221_ident",
       "zeek.c1222_authentication_value.c1221_req",
       "zeek.c1222_authentication_value.c1221_resp",
-      "zeek.c1222_dereg_reg_service.node_type",
+      "zeek.c1222_authentication_value.c1222_iv",
+      "zeek.c1222_authentication_value.c1222_key_id",
+      "zeek.c1222_authentication_value.indirect_reference",
+      "zeek.c1222_authentication_value.octet_aligned",
       "zeek.c1222_dereg_reg_service.connection_type",
       "zeek.c1222_dereg_reg_service.device_class",
       "zeek.c1222_dereg_reg_service.electronic_serial_number",
       "zeek.c1222_dereg_reg_service.native_address",
+      "zeek.c1222_dereg_reg_service.node_type",
       "zeek.c1222_dereg_reg_service.notification_pattern",
-      "zeek.c1222_dereg_reg_service.reg_period",
       "zeek.c1222_dereg_reg_service.reg_delay",
       "zeek.c1222_dereg_reg_service.reg_info",
-      "zeek.c1222_identification_service.standard",
-      "zeek.c1222_identification_service.version",
+      "zeek.c1222_dereg_reg_service.reg_period",
+      "zeek.c1222_identification_service.device_class",
+      "zeek.c1222_identification_service.device_identity",
+      "zeek.c1222_identification_service.device_identity_format",
+      "zeek.c1222_identification_service.nbr_session_supported",
       "zeek.c1222_identification_service.revision",
       "zeek.c1222_identification_service.security_mechanism",
-      "zeek.c1222_identification_service.nbr_session_supported",
       "zeek.c1222_identification_service.sessionless_supported",
-      "zeek.c1222_identification_service.device_class",
-      "zeek.c1222_identification_service.device_identity_format",
-      "zeek.c1222_identification_service.device_identity",
-      "zeek.c1222_logon_security_service.user_id",
+      "zeek.c1222_identification_service.standard",
+      "zeek.c1222_identification_service.version",
       "zeek.c1222_logon_security_service.session_idle_timeout",
-      "zeek.c1222_read_write_service.table_id",
-      "zeek.c1222_read_write_service.offset",
-      "zeek.c1222_read_write_service.index",
-      "zeek.c1222_read_write_service.element_count",
+      "zeek.c1222_logon_security_service.user_id",
+      "zeek.c1222_read_write_service.chksum",
       "zeek.c1222_read_write_service.count_m",
       "zeek.c1222_read_write_service.data",
-      "zeek.c1222_read_write_service.chksum",
+      "zeek.c1222_read_write_service.element_count",
+      "zeek.c1222_read_write_service.index",
       "zeek.c1222_read_write_service.octet_count",
+      "zeek.c1222_read_write_service.offset",
+      "zeek.c1222_read_write_service.table_id",
       "zeek.c1222_resolve_service.local_address",
       "zeek.c1222_service_error.error_code",
       "zeek.c1222_service_error.rqtl_max_request_size",
       "zeek.c1222_service_error.rstl_max_response_size",
       "zeek.c1222_service_error.sigerr_resp",
-      "zeek.c1222.elements",
-      "zeek.c1222.is_encrypted_epsem",
-      "zeek.c1222.epsem_service",
-      "zeek.c1222.req_resp",
-      "zeek.c1222.ap_title",
-      "zeek.c1222.ap_invocation_id",
-      "zeek.c1222.aso_context",
-      "zeek.c1222.called_ap_title",
-      "zeek.c1222.calling_ap_title",
-      "zeek.c1222.calling_ae_qualifier",
-      "zeek.c1222.mechanism_name",
-      "zeek.c1222.calling_auth_value",
-      "zeek.c1222.called_ap_invocation_id",
-      "zeek.c1222.calling_ap_invocation_id",
-      "zeek.c1222_user_information.indirect_reference_encoding",
-      "zeek.c1222_user_information.padding",
-      "zeek.c1222_user_information.mac",
-      "zeek.c1222_user_information.epsem_control",
       "zeek.c1222_user_information.ed_class",
       "zeek.c1222_user_information.encrypted_epsem",
+      "zeek.c1222_user_information.epsem_control",
+      "zeek.c1222_user_information.indirect_reference_encoding",
+      "zeek.c1222_user_information.mac",
+      "zeek.c1222_user_information.padding",
       "zeek.c1222_wait_service.time_s",
       "zeek.cip.attribute_id",
       "zeek.cip.cip_extended_status",
@@ -950,6 +960,7 @@ class MalcolmSource extends WISESource {
       "zeek.dhcp.domain",
       "zeek.dhcp.duration",
       "zeek.dhcp.host_name",
+      "zeek.dhcp.ja4d",
       "zeek.dhcp.lease_time",
       "zeek.dhcp.mac",
       "zeek.dhcp.msg_types",
@@ -957,6 +968,7 @@ class MalcolmSource extends WISESource {
       "zeek.dhcp.server_message",
       "zeek.dhcp.server_software",
       "zeek.dhcp.trans_id",
+      "zeek.dhcp.vendor_class_id",
       "zeek.dnp3.fc_reply",
       "zeek.dnp3.fc_request",
       "zeek.dnp3.iin",
@@ -1047,7 +1059,6 @@ class MalcolmSource extends WISESource {
       "zeek.enip.sender_context",
       "zeek.enip.session_handle",
       "zeek.files.analyzers",
-      "zeek.files.conn_uids",
       "zeek.files.depth",
       "zeek.files.duration",
       "zeek.files.extracted",
@@ -1062,13 +1073,14 @@ class MalcolmSource extends WISESource {
       "zeek.files.missing_bytes",
       "zeek.files.overflow_bytes",
       "zeek.files.parent_fuid",
-      "zeek.files.rx_hosts",
       "zeek.files.seen_bytes",
       "zeek.files.sha1",
       "zeek.files.sha256",
+      "zeek.files.source",
+      "zeek.files.ssdeep",
       "zeek.files.timedout",
+      "zeek.files.tlsh",
       "zeek.files.total_bytes",
-      "zeek.files.tx_hosts",
       "zeek.ftp.arg",
       "zeek.ftp.command",
       "zeek.ftp.data_channel.orig_h",
@@ -1812,8 +1824,8 @@ class MalcolmSource extends WISESource {
       "zeek.known_modbus.device_type",
       "zeek.known_routers.hlim",
       "zeek.known_routers.ttl",
-      "zeek.known_services.iana_name",
       "zeek.known_services.iana_description",
+      "zeek.known_services.iana_name",
       "zeek.ldap.argument",
       "zeek.ldap.message_id",
       "zeek.ldap.object",
@@ -1930,15 +1942,20 @@ class MalcolmSource extends WISESource {
       "zeek.ocsp.thisUpdate",
       "zeek.omron_fins.client_node_address",
       "zeek.omron_fins.command_code",
+      "zeek.omron_fins.day",
       "zeek.omron_fins.destination_network_address",
       "zeek.omron_fins.destination_node_number",
       "zeek.omron_fins.destination_unit_address",
       "zeek.omron_fins.gateway_count",
+      "zeek.omron_fins.hour",
       "zeek.omron_fins.icf_data_type",
       "zeek.omron_fins.icf_gateway",
       "zeek.omron_fins.icf_response_setting",
       "zeek.omron_fins.link_id",
+      "zeek.omron_fins.minute",
+      "zeek.omron_fins.month",
       "zeek.omron_fins.response_code",
+      "zeek.omron_fins.second",
       "zeek.omron_fins.server_node_address",
       "zeek.omron_fins.service_id",
       "zeek.omron_fins.source_network_address",
@@ -1949,11 +1966,6 @@ class MalcolmSource extends WISESource {
       "zeek.omron_fins.tcp_header",
       "zeek.omron_fins.tcp_length",
       "zeek.omron_fins.year",
-      "zeek.omron_fins.month",
-      "zeek.omron_fins.day",
-      "zeek.omron_fins.hour",
-      "zeek.omron_fins.minute",
-      "zeek.omron_fins.second",
       "zeek.omron_fins_data_link_status_read.data_links",
       "zeek.omron_fins_data_link_status_read.error_status",
       "zeek.omron_fins_data_link_status_read.master_node_number",
@@ -2733,11 +2745,11 @@ class MalcolmSource extends WISESource {
       "zeek.rdp.requested_color_depth",
       "zeek.rdp.result",
       "zeek.rdp.security_protocol",
-      "zeek.redis.cmd_name",
       "zeek.redis.cmd_key",
+      "zeek.redis.cmd_name",
       "zeek.redis.cmd_value",
-      "zeek.redis.success",
       "zeek.redis.reply",
+      "zeek.redis.success",
       "zeek.rfb.auth",
       "zeek.rfb.authentication_method",
       "zeek.rfb.client_major_version",
@@ -2749,12 +2761,25 @@ class MalcolmSource extends WISESource {
       "zeek.rfb.share_flag",
       "zeek.rfb.width",
       "zeek.roc_plus.command",
+      "zeek.roc_plus.data",
+      "zeek.roc_plus.data_length",
+      "zeek.roc_plus.destination_group",
+      "zeek.roc_plus.destination_unit",
+      "zeek.roc_plus.error_code",
+      "zeek.roc_plus.error_offset",
+      "zeek.roc_plus.link_id",
+      "zeek.roc_plus.lsb_crc",
+      "zeek.roc_plus.msb_crc",
+      "zeek.roc_plus.num_points",
+      "zeek.roc_plus.opcode",
+      "zeek.roc_plus.packet_type",
+      "zeek.roc_plus.point_logic_number",
+      "zeek.roc_plus.source_group",
+      "zeek.roc_plus.source_unit",
       "zeek.roc_plus_configurable_opcode.num_table_locations",
       "zeek.roc_plus_configurable_opcode.starting_table_location",
       "zeek.roc_plus_configurable_opcode.table_number",
       "zeek.roc_plus_configurable_opcode.table_version_number",
-      "zeek.roc_plus.data",
-      "zeek.roc_plus.data_length",
       "zeek.roc_plus_data_request.alarm_data",
       "zeek.roc_plus_data_request.current_alarm_log_idx",
       "zeek.roc_plus_data_request.current_event_log_idx",
@@ -2778,10 +2803,6 @@ class MalcolmSource extends WISESource {
       "zeek.roc_plus_data_request.starting_event_log_idx",
       "zeek.roc_plus_data_request.starting_periodic_idx",
       "zeek.roc_plus_data_request.tag",
-      "zeek.roc_plus.destination_group",
-      "zeek.roc_plus.destination_unit",
-      "zeek.roc_plus.error_code",
-      "zeek.roc_plus.error_offset",
       "zeek.roc_plus_file_transfer.additional_files",
       "zeek.roc_plus_file_transfer.file_descriptor",
       "zeek.roc_plus_file_transfer.num_bytes",
@@ -2807,8 +2828,8 @@ class MalcolmSource extends WISESource {
       "zeek.roc_plus_history_information.history_segment_index",
       "zeek.roc_plus_history_information.num_configured_points",
       "zeek.roc_plus_history_information.num_time_periods",
-      "zeek.roc_plus_history_information.requested_history_points",
       "zeek.roc_plus_history_information.request_timestamps",
+      "zeek.roc_plus_history_information.requested_history_points",
       "zeek.roc_plus_history_information.type_of_history",
       "zeek.roc_plus_history_point_data.history_timestamps",
       "zeek.roc_plus_history_point_data.history_values",
@@ -2823,11 +2844,6 @@ class MalcolmSource extends WISESource {
       "zeek.roc_plus_login.operator_id",
       "zeek.roc_plus_login.session_key_string",
       "zeek.roc_plus_login.wrapped_session_key",
-      "zeek.roc_plus.lsb_crc",
-      "zeek.roc_plus.msb_crc",
-      "zeek.roc_plus.num_points",
-      "zeek.roc_plus.opcode",
-      "zeek.roc_plus.packet_type",
       "zeek.roc_plus_peer_to_peer_network_messages.commissioned_index_one_based",
       "zeek.roc_plus_peer_to_peer_network_messages.embedded_request_data",
       "zeek.roc_plus_peer_to_peer_network_messages.embedded_request_data_response",
@@ -2835,7 +2851,6 @@ class MalcolmSource extends WISESource {
       "zeek.roc_plus_peer_to_peer_network_messages.embedded_response_length",
       "zeek.roc_plus_peer_to_peer_network_messages.embedded_roc_opcode",
       "zeek.roc_plus_peer_to_peer_network_messages.network_id",
-      "zeek.roc_plus.point_logic_number",
       "zeek.roc_plus_realtime_clock.current_day",
       "zeek.roc_plus_realtime_clock.current_day_of_week",
       "zeek.roc_plus_realtime_clock.current_hour",
@@ -2844,11 +2859,8 @@ class MalcolmSource extends WISESource {
       "zeek.roc_plus_realtime_clock.current_second",
       "zeek.roc_plus_realtime_clock.current_year",
       "zeek.roc_plus_realtime_clock.timestamp",
-      "zeek.roc_plus.link_id",
       "zeek.roc_plus_single_point_parameters.num_parameters",
       "zeek.roc_plus_single_point_parameters.start_parameter_num",
-      "zeek.roc_plus.source_group",
-      "zeek.roc_plus.source_unit",
       "zeek.roc_plus_store_and_forward.desired_opcode",
       "zeek.roc_plus_store_and_forward.dest1_address",
       "zeek.roc_plus_store_and_forward.dest1_group",
@@ -2894,8 +2906,8 @@ class MalcolmSource extends WISESource {
       "zeek.s7comm.subfunction_name",
       "zeek.s7comm_known_devices.automation_system_name",
       "zeek.s7comm_known_devices.module_name",
-      "zeek.s7comm_known_devices.plant_name",
       "zeek.s7comm_known_devices.module_serial",
+      "zeek.s7comm_known_devices.plant_name",
       "zeek.s7comm_plus.function_code",
       "zeek.s7comm_plus.function_name",
       "zeek.s7comm_plus.opcode",
@@ -2916,13 +2928,7 @@ class MalcolmSource extends WISESource {
       "zeek.s7comm_upload_download.function_status",
       "zeek.s7comm_upload_download.rosctr_name",
       "zeek.s7comm_upload_download.session_id",
-      "zeek.signatures.event_message",
-      "zeek.signatures.hits",
-      "zeek.signatures.hits.Capa",
-      "zeek.signatures.hits.ClamAV",
-      "zeek.signatures.hits.Yara",
       "zeek.signatures.host_count",
-      "zeek.signatures.note",
       "zeek.signatures.signature_count",
       "zeek.signatures.signature_id",
       "zeek.signatures.sub_message",
@@ -3323,38 +3329,38 @@ class MalcolmSource extends WISESource {
 
     // add URL link for assigned transport protocol numbers
     var protoFieldsStr = allFields.filter(value => /^(network\.transport|ip\.protocol)$/i.test(value)).join(',');
-    this.api.addValueAction("malcolm_websearch_proto_v", { name: "Protocol Registry", url: 'https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml', fields: protoFieldsStr });
-    this.api.addFieldAction("malcolm_websearch_proto_f", { name: "Protocol Registry", url: 'https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml', fields: protoFieldsStr });
+    this.api.addValueAction("malcolm_websearch_proto_v", { name: "Protocol Registry", url: '/dashboards/app/refred/https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml', fields: protoFieldsStr });
+    this.api.addFieldAction("malcolm_websearch_proto_f", { name: "Protocol Registry", url: '/dashboards/app/refred/https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml', fields: protoFieldsStr });
 
     // add right-click for searching IANA for services
     var serviceFieldsStr = allFields.filter(value => /^(protocols?|network\.protocol)$/i.test(value)).join(',');
-    this.api.addValueAction("malcolm_websearch_service", { name: "Service Registry", url: 'https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml?search=%TEXT%', fields: serviceFieldsStr });
+    this.api.addValueAction("malcolm_websearch_service", { name: "Service Registry", url: '/dashboards/app/refred/https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml?search=%TEXT%', fields: serviceFieldsStr });
 
     // add right-click for searching VirusTotal for other IP addresses
     var ipFieldsStr = allFields.filter(value => /[_\.-](h|ip)$/i.test(value)).join(',');
-    this.api.addValueAction("malcolm_websearch_ip", { name: "VirusTotal IP", url: "https://www.virustotal.com/en/ip-address/%TEXT%/information", fields: ipFieldsStr });
+    this.api.addValueAction("malcolm_websearch_ip", { name: "VirusTotal IP", url: "/dashboards/app/refred/https://www.virustotal.com/en/ip-address/%TEXT%/information", fields: ipFieldsStr });
 
     // add right-click for searching IANA for ports
     var portFieldsStr = allFields.filter(value => /(^|src|dst|source|dest|destination|[\b_\.-])p(ort)?s?$/i.test(value)).join(',');
-    this.api.addValueAction("malcolm_websearch_port", { name: "Port Registry", url: 'https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml?search=%TEXT%', fields: portFieldsStr });
-    this.api.addValueAction("malcolm_websearch_port_arkime", { name: "Port Registry", url: 'https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml?search=%TEXT%', category: "port" });
+    this.api.addValueAction("malcolm_websearch_port", { name: "Port Registry", url: '/dashboards/app/refred/https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml?search=%TEXT%', fields: portFieldsStr });
+    this.api.addValueAction("malcolm_websearch_port_arkime", { name: "Port Registry", url: '/dashboards/app/refred/https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml?search=%TEXT%', category: "port" });
 
     // add right-click for searching VirusTotal for hash signatures
-    var hashFieldsStr = allFields.filter(value => /(^|[\b_\.-])(md5|sha(1|256|384|512))\b/i.test(value)).join(',');
-    this.api.addValueAction("malcolm_vt_fields_hash", { name: "VirusTotal Hash", url: "https://www.virustotal.com/gui/file/%TEXT%/detection", fields: hashFieldsStr });
-    this.api.addValueAction("malcolm_vt_fields_hash_arkime", { name: "VirusTotal Hash", url: "https://www.virustotal.com/gui/file/%TEXT%/detection", category: "md5" });
+    var hashFieldsStr = allFields.filter(value => /(^|[\b_\.-])(md5|ssdeep|tlsh|sha(1|256|384|512))\b/i.test(value)).join(',');
+    this.api.addValueAction("malcolm_vt_fields_hash", { name: "VirusTotal Hash", url: "/dashboards/app/refred/https://www.virustotal.com/gui/file/%TEXT%/detection", fields: hashFieldsStr });
+    this.api.addValueAction("malcolm_vt_fields_hash_arkime", { name: "VirusTotal Hash", url: "/dashboards/app/refred/https://www.virustotal.com/gui/file/%TEXT%/detection", category: "md5" });
 
     // add right-click for searching the web for signature IDs
     var sigFieldsStr = allFields.filter(value => /(^|[\b_\.-])(hit|signature(_?id))?s?$/i.test(value)).join(',');
-    this.api.addValueAction("malcolm_websearch_sig", { name: "Web Search", url: 'https://duckduckgo.com/?q="%TEXT%"', fields: sigFieldsStr });
+    this.api.addValueAction("malcolm_websearch_sig", { name: "Web Search", url: '/dashboards/app/refred/https://duckduckgo.com/?q="%TEXT%"', fields: sigFieldsStr });
 
     // add right-click for searching ARIN for ASN
     var asnFieldsStr = allFields.filter(value => /(as\.number|(src|dst)ASN|asn\.(src|dst))$/i.test(value)).join(',');
-    this.api.addValueAction("malcolm_websearch_asn", { name: "ARIN ASN", url: 'https://search.arin.net/rdap/?query=%TEXT%&searchFilter=asn', fields: asnFieldsStr });
+    this.api.addValueAction("malcolm_websearch_asn", { name: "ARIN ASN", url: '/dashboards/app/refred/https://search.arin.net/rdap/?query=%TEXT%&searchFilter=asn', fields: asnFieldsStr });
 
     // add right-click for searching mime/media/content types
     var mimeFieldsStr = allFields.filter(value => /mime[_\.-]?type/i.test(value)).join(',');
-    this.api.addValueAction("malcolm_websearch_mime", { name: "Media Type Registry", url: 'https://www.iana.org/assignments/media-types/%TEXT%', fields: mimeFieldsStr });
+    this.api.addValueAction("malcolm_websearch_mime", { name: "Media Type Registry", url: '/dashboards/app/refred/https://www.iana.org/assignments/media-types/%TEXT%', fields: mimeFieldsStr });
 
     // add right-click for extracted files from zeek
     // var carvedFieldsStr = allFields.filter(value => /^zeek\.files\.extracted$/i.test(value)).join(',');
@@ -3371,6 +3377,10 @@ class MalcolmSource extends WISESource {
     var apiLabel = "Aggregate %DBFIELD%";
     var apiURL = "/mapi/agg/%DBFIELD%?from=%ISOSTART%&to=%ISOSTOP%";
     this.api.addFieldAction("malcolm_mapi_fields_zeek", { name: apiLabel, url: apiURL, all: true });
+
+    // add right-click for threat indicator references
+    var referenceStr = allFields.filter(value => /\.reference$/i.test(value)).join(',');
+    this.api.addValueAction("malcolm_reference_url", { name: "Reference", url: "/dashboards/app/refred/%TEXT%", fields: referenceStr });
 
     // add right-click for viewing original JSON document
     this.api.addValueAction("malcolm_json_source", { name: "%DBFIELD% Document(s) JSON", url: "/mapi/document?filter={\"%DBFIELD%\":\"%TEXT%\"}", fields: "communityId,event.id,id,network.community_id,rootId,zeek.fuid,zeek.uid" });
@@ -3397,11 +3407,20 @@ class MalcolmSource extends WISESource {
       "    +arrayList(session.event, 'severity', 'Severity', 'event.severity')\n" +
       "    +arrayList(session.event, 'risk_score', 'Risk Score', 'event.risk_score')\n" +
       "    +arrayList(session.rule, 'category', 'Event Category', 'rule.category')\n" +
+      "    +arrayList(session.rule, 'ruleset', 'Event Ruleset', 'rule.ruleset')\n" +
       "    +arrayList(session.rule, 'name', 'Event Name', 'rule.name')\n" +
       "    +arrayList(session.rule, 'id', 'Rule ID', 'rule.id')\n" +
       "    +arrayList(session.vulnerability, 'category', 'Vulnerability Category', 'vulnerability.category')\n" +
       "    +arrayList(session.vulnerability, 'enumeration', 'Vulnerability Enumeration', 'vulnerability.enumeration')\n" +
       "    +arrayList(session.vulnerability, 'id', 'Vulnerability ID', 'vulnerability.id')\n" +
+      "    +arrayList(session.vulnerability, 'description', 'Vulnerability Description', 'vulnerability.description')\n" +
+      "    +arrayList(session.vulnerability, 'reference', 'Vulnerability Reference', 'vulnerability.reference')\n" +
+      "    +arrayList(session.vulnerability, 'scanner.vendor', 'Vulnerability Scanner Vendor', 'vulnerability.scanner.vendor')\n" +
+      "    +arrayList(session.threat, 'framework', 'Threat Framework', 'threat.framework')\n" +
+      "    +arrayList(session.threat, 'tactic.id', 'Threat Tactic ID', 'threat.tactic.id')\n" +
+      "    +arrayList(session.threat, 'tactic.name', 'Threat Tactic', 'threat.tactic.name')\n" +
+      "    +arrayList(session.threat, 'technique.id', 'Threat Technique ID', 'threat.technique.id')\n" +
+      "    +arrayList(session.threat, 'technique.name', 'Threat Technique', 'threat.technique.name')\n" +
       "    +arrayList(session.network, 'direction', 'Direction', 'network.direction')\n" +
       "    +arrayList(session.network, 'is_orig', 'Is Originator', 'network.is_orig')\n" +
       "    +arrayList(session.source, 'ip', 'Originating Host', 'source.ip')\n" +

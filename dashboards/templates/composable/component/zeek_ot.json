@@ -2,7 +2,7 @@
   "template": {
     "settings": {
       "index": {
-        "mapping.total_fields.limit": "6000",
+        "mapping.total_fields.limit": "7500",
         "mapping.nested_fields.limit": "250",
         "max_docvalue_fields_search": "200"
       }
@@ -1789,7 +1789,14 @@
                   "type": "long"
                 },
                 "message_packet_bytes": {
-                  "type": "keyword"
+                  "type": "keyword",
+                  "ignore_above": 128,
+                  "fields": {
+                    "text": {
+                      "type": "text",
+                      "norms": false
+                    }
+                  }
                 },
                 "read_audit_log_last_security_change": {
                   "type": "date"
@@ -2907,8 +2914,45 @@
                 "quantity": {
                   "type": "integer"
                 },
-                "values": {
+                "request_values": {
                   "type": "keyword"
+                },
+                "response_values": {
+                  "type": "keyword"
+                },
+                "link_id": {
+                  "type": "keyword"
+                },
+                "matched": {
+                  "type": "keyword"
+                },
+                "request_subfunction_code": {
+                  "type": "keyword"
+                },
+                "response_subfunction_code": {
+                  "type": "keyword"
+                },
+                "request_data": {
+                  "type": "keyword",
+                  "doc_values": false,
+                  "ignore_above": 8,
+                  "fields": {
+                    "text": {
+                      "type": "text",
+                      "norms": false
+                    }
+                  }
+                },
+                "response_data": {
+                  "type": "keyword",
+                  "doc_values": false,
+                  "ignore_above": 8,
+                  "fields": {
+                    "text": {
+                      "type": "text",
+                      "norms": false
+                    }
+                  }
                 }
               }
             },
